@@ -2,7 +2,7 @@
 
 点击输入框里的引用块，跳回这段文字来自的那条消息。
 
-状态：0.1.1。已在 DSH 0.2.2-rc.5 的 Web profile 上实测；尚未发布到 npm 或任何插件市场。
+状态：0.1.1。已在 DSH 0.2.2-rc.5 的 Web profile 上实测。
 
 上游原生实现提案：[DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908)。
 
@@ -27,11 +27,11 @@ DSH 可以在消息里划选文字，再点“引用文本”，把选中的内�
 
 ## 安装
 
-Web profile，npm 发布后：
+Web profile，从 npm 安装：
 
     dsh plugin --profile web add dsh-quote-jump
 
-桌面端：打开 **插件 → 添加插件**，发布后输入包名，安装并启用，然后退出并重新打开应用。桌面端 profile 由 Electron 应用独占管理，dsh CLI 会拒绝修改它。
+桌面端：打开 **插件 → 添加插件**，输入包名，安装并启用，然后退出并重新打开应用。桌面端 profile 由 Electron 应用独占管理，dsh CLI 会拒绝修改它。
 
 新增或删除包都需要重启对应 profile 或应用。已经加载的客户端插件改代码可以热更新，但首次安装不行。
 

@@ -2,7 +2,7 @@
 
 Click a quote block in the DSH composer to jump back to the message the text came from.
 
-Status: 0.1.1. Tested against DSH 0.2.2-rc.5. Not yet published to npm or any plugin index.
+Status: 0.1.1. Tested against DSH 0.2.2-rc.5.
 
 Upstream proposal for a native implementation: [DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908).
 
@@ -27,11 +27,11 @@ The model-visible quote and the send path do not change. The plugin has no runti
 
 ## Install
 
-Web profile, from npm after publishing:
+Web profile, from npm:
 
     dsh plugin --profile web add dsh-quote-jump
 
-Desktop app: open **Plugins → Add plugin**, enter the package name after it is published, install and enable it, then quit and reopen the app. The desktop profile is managed exclusively by the Electron application; the dsh CLI refuses to modify it.
+Desktop app: open **Plugins → Add plugin**, enter the package name, install and enable it, then quit and reopen the app. The desktop profile is managed exclusively by the Electron application; the dsh CLI refuses to modify it.
 
 Adding or removing a package requires a restart of the profile or app. Editing an already loaded client plugin can use DSH's live reload, but the first install does not.
 
