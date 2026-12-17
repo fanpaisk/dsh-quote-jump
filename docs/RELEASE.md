@@ -1,5 +1,7 @@
 # Release checklist
 
+> Historical 0.1.1 release record. Current status, acceptance evidence, and next steps are authoritative in [docs/STATUS.md](STATUS.md).
+
 As of 2026-12-17. dsh-quote-jump 0.1.1 is live on GitHub and npm. The upstream Discussion is posted and the dsh-plugin.org submission issue is open. A (standalone release) and B (upstream proposal) were handled in parallel.
 
 ## Artifacts
@@ -31,14 +33,9 @@ As of 2026-12-17. dsh-quote-jump 0.1.1 is live on GitHub and npm. The upstream D
 - The local Web profile still links to the source checkout. Switching that profile to npm is optional and uses the same command as the README.
 - The README now carries the dsh-plugin.org listing authorization in English and Chinese; the topic and install command are in place. dsh-plugin.org auto-scans the dsh-plugin topic, and issue #1171 requests review.
 
-## Remaining optional work
+## Current status
 
-- Wait for dsh-plugin.org review or auto-indexing; record the public listing URL when available.
-- Verify the desktop app's Plugins -> Add plugin path and restart the app.
-- Test compatibility with DSH 0.3.x once a Node version satisfying ^24.22.3 || >=26.13.1 is available.
-- Add screenshots or a demo asset to the README and listing (optional).
-- Submit to other community indexes (awesome-dsh-plugin, dsh-market) if desired. No official DSH plugin submission endpoint was found on 2026-12-17; dsh-plugin.org is community-run.
-- Configure NPM_TOKEN if future releases should use .github/workflows/publish.yml via manual workflow dispatch.
+See [docs/STATUS.md](STATUS.md) for current status, acceptance evidence, and next steps.
 
 ## Rollback of the local Web profile install
 

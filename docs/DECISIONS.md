@@ -80,3 +80,7 @@ After posting the upstream Discussion, the user decided to proceed with independ
 ### D16 — Publish 0.1.1 and open the marketplace submission (2026-12-17)
 
 The user completed npm interactive 2FA and GitHub CLI login. dsh-quote-jump@0.1.1 was published manually; the GitHub repo was pushed over SSH, description/topics/homepage were set, and a comment with repo/npm links was added to Discussion #15908 (comment 20480228). The repository and npm installation requirement was verified by installing the published package with the bundled DSH 0.2.2-rc.5 CLI in an isolated temporary DSH_HOME. The dsh-plugin.org submission issue is #1171; review is pending. Because 0.1.1 was published manually, publish.yml was changed to workflow_dispatch-only so tag pushes cannot republish. Remaining risks: DSH 0.3.x was not runtime-tested, and desktop Plugins -> Add plugin was not separately verified.
+
+### D17 — Superseded open decisions at handoff (2026-12-17)
+
+D7 (whether to publish independently), D8 (which marketplace to use), and D9 (not adding a marketplace authorization statement) were written before the user's decisions and are now superseded by D15 and D16. Treat them as historical; the current resolution is: independent 0.1.1 release, primary marketplace dsh-plugin.org, README authorization statements added, submission issue #1171. Older entries D1–D14 use a compact format; where a rejected alternative is not recorded, do not invent one. Keep the append-only history rather than rewriting it. Current status and next steps are in docs/STATUS.md.

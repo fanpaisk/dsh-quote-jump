@@ -1,6 +1,8 @@
 # Marketplace submissions
 
-Status: submitted on 2026-12-17 to dsh-plugin.org as issue #1171. Review/indexing is pending. dsh-plugin.org is community-run and not affiliated with DeepSeek. No official DSH plugin submission endpoint was found on 2026-12-17.
+> Historical submission record. Current status and next steps are authoritative in [docs/STATUS.md](STATUS.md).
+
+Status: submitted on 2026-12-17 to dsh-plugin.org as issue #1171. Review/indexing status is tracked in [docs/STATUS.md](STATUS.md). dsh-plugin.org is community-run and not affiliated with DeepSeek. No official DSH plugin submission endpoint was found on 2026-12-17.
 
 ## Submission
 
@@ -22,4 +24,3 @@ Status: submitted on 2026-12-17 to dsh-plugin.org as issue #1171. Review/indexin
 ## Notes
 
 - The site's English requirement page asks for a listing statement linked to https://dsh-plugin.org/; both README files now include both the English and Chinese statements.
-- A 0.0.0-stage version from npm staged publishing is present in npm versions metadata, but latest is 0.1.1.

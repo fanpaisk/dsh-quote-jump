@@ -32,7 +32,7 @@ Two community plugins already provide click-to-jump-back and source highlighting
 
 ## Status of DSH 0.3.0-rc.3
 
-Reviewed 2026-12-17. The latest npm release (0.3.0-rc.3) still stores only quote text plus a display summary; QuotePreview still has no activation callback. The DOM markers this plugin uses are still present. Runtime validation on 0.3.x has not been done here (Node requirement mismatch; see docs/DECISIONS.md D11). The proposal is posted as [DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908). Independent release preparation (A) runs in parallel; link the public repository in the Discussion once it exists. See docs/UPSTREAM_DISCUSSION.md for the text.
+Reviewed 2026-12-17. The latest npm release (0.3.0-rc.3) still stores only quote text plus a display summary; QuotePreview still has no activation callback. The DOM markers this plugin uses are still present. Runtime validation on 0.3.x has not been done here (Node requirement mismatch; see docs/DECISIONS.md D11). The proposal is posted as [DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908). A public repository and npm links were added to the Discussion in a comment on 2026-12-17. Current status and next steps are in [docs/STATUS.md](STATUS.md). See docs/UPSTREAM_DISCUSSION.md for the text.
 
 ## Contribution channel (2026-12-17)
 

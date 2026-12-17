@@ -85,9 +85,10 @@ All work happens in the browser. The plugin reads the current selection and visi
 - docs/ARCHITECTURE.md: layers, DOM contract, matching rules, scroll behavior.
 - docs/UPSTREAM.md: what a native DSH implementation should look like.
 - docs/DECISIONS.md: design decisions, including prior art.
-- docs/RELEASE.md: publishing checklist and current blockers.
-- docs/UPSTREAM_DISCUSSION.md: prepared GitHub Discussions proposal for DSH.
-- docs/SUBMISSIONS.md: prepared marketplace copy and requirements.
+- docs/STATUS.md: current status, acceptance evidence, next steps, and open questions.
+- docs/RELEASE.md: historical 0.1.1 release record and artifacts.
+- docs/UPSTREAM_DISCUSSION.md: upstream GitHub Discussions proposal for DSH (posted as #15908).
+- docs/SUBMISSIONS.md: marketplace submission details (dsh-plugin.org #1171).
 
 ## Development
 

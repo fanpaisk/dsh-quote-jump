@@ -85,9 +85,10 @@ Web profile，本地开发时：
 - docs/ARCHITECTURE.md：分层、DOM 契约、匹配规则、滚动行为。
 - docs/UPSTREAM.md：官方原生实现应该怎么做。
 - docs/DECISIONS.md：设计决策与同类项目。
-- docs/RELEASE.md：发布清单与当前阻塞项。
-- docs/UPSTREAM_DISCUSSION.md：可直接粘贴的上游 GitHub Discussions 提案草稿。
-- docs/SUBMISSIONS.md：准备好的市场提交文案与要求。
+- docs/STATUS.md：当前状态、验收证据、下一步与未决问题。
+- docs/RELEASE.md：0.1.1 历史发布记录与产物。
+- docs/UPSTREAM_DISCUSSION.md：上游 GitHub Discussions 提案（已发布为 #15908）。
+- docs/SUBMISSIONS.md：市场提交详情（dsh-plugin.org #1171）。
 
 ## 开发
 
