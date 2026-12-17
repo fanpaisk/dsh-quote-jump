@@ -4,6 +4,8 @@
 
 状态：0.1.1。已在 DSH 0.2.2-rc.5 的 Web profile 上实测；尚未发布到 npm 或任何插件市场。
 
+上游原生实现提案：[DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908)。
+
 ## 它做什么
 
 DSH 可以在消息里划选文字，再点“引用文本”，把选中的内容变成输入框里的一个引用块。这个插件会记住这段文字来自哪条消息，并让输入框里的引用块可以点击：
@@ -100,6 +102,10 @@ Web profile，本地开发时：
     node test/e2e.mjs "<dsh web url>" "<会话标题的一段文字>"
 
 测试会在该会话里选中文字、创建引用、把会话滚远、点击引用并确认原文可见且被引用的文字被精确高亮，最后删除这条引用。它需要支持 CSS Custom Highlight API 的浏览器（Edge 或 Chromium）。不要在未发送内容很重要的会话里运行它。默认通过 playwright-core 启动 Microsoft Edge；也可以用 PLAYWRIGHT_CHANNEL 指定其他已安装的浏览器通道。
+
+## 市场收录
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ## 许可证
 

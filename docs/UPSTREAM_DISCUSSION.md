@@ -1,10 +1,11 @@
-# 上游 Discussion 提案草稿
+# 上游 Discussion 提案
 
-状态：草稿，尚未发布。渠道：https://github.com/deepseek-ai/deepseek-harness 的 GitHub Discussions。该仓库已关闭 Issues，且 CONTRIBUTING.md 说明目前不接受外部 Pull Request，所以这是一份功能建议帖，不是 issue 或 PR。
+状态：已发布，2026-12-17：https://github.com/deepseek-ai/deepseek-harness/discussions/15908 。渠道说明：该仓库已关闭 Issues，且 CONTRIBUTING.md 说明目前不接受外部 Pull Request，所以这是一份功能建议帖，不是 issue 或 PR。
 
-建议分类：Ideas（或最接近的分类）
-建议标题：让输入框里的引用能跳回原文
-发帖入口：https://github.com/deepseek-ai/deepseek-harness/discussions/new/choose
+发帖记录：
+- 分类：Ideas（或最接近的分类）
+- 标题：让输入框里的引用能跳回原文
+- 入口：https://github.com/deepseek-ai/deepseek-harness/discussions/new/choose
 
 ## 背景
 

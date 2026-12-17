@@ -4,6 +4,8 @@ Click a quote block in the DSH composer to jump back to the message the text cam
 
 Status: 0.1.1. Tested against DSH 0.2.2-rc.5. Not yet published to npm or any plugin index.
 
+Upstream proposal for a native implementation: [DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908).
+
 ## What it does
 
 DSH lets you select text inside a message and turn it into an atomic quote in the composer. This plugin records where that text came from and makes the composer quote clickable:
@@ -100,6 +102,10 @@ A browser smoke test needs a running DSH Web UI that already has a conversation 
     node test/e2e.mjs "<dsh web url>" "<conversation title text>"
 
 The test selects text in that conversation, creates a quote, scrolls the transcript away, clicks the quote, checks that the source becomes visible and the quoted text is precisely highlighted, then removes the quote. It needs a browser with the CSS Custom Highlight API (Edge or Chromium). Do not run it in a conversation whose unsent composer content you care about. By default it launches Microsoft Edge through playwright-core; set PLAYWRIGHT_CHANNEL to another installed channel if needed.
+
+## Marketplace listing
+
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
 ## License
 

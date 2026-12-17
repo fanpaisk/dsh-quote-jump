@@ -1,6 +1,6 @@
 # Marketplace submissions
 
-Status: not submitted. No public DSH-official plugin submission endpoint was found on 2026-12-17.
+Status: not submitted yet. Primary target is https://dsh-plugin.org/ (community-run). README now contains its authorization statement; public GitHub repo and npm release are still pending. No public DSH-official plugin submission endpoint was found on 2026-12-17.
 
 ## What DSH itself exposes
 
@@ -12,7 +12,7 @@ The in-app Discover tab is driven by plugin indexes the user configures (@deepse
 - https://github.com/dsh-market/dsh-market — community marketplace app; its README says the repo is not the catalog and asks not to PR plugin entries to it.
 - https://github.com/awesome-dsh-plugin/awesome-dsh-plugin — curated list that also provides an index source.
 
-No authorization statement has been added to README because the channel is not chosen yet.
+The README authorization statement for dsh-plugin.org has been added to both README files. Nothing has been submitted yet; the public GitHub repository and npm release are still pending.
 
 ## Copy for the dsh-plugin.org issue template
 
@@ -31,7 +31,7 @@ License: MIT
 
 Known limits: composer quotes only; source records are in-memory and reload uses text fallback; sent-message quote blocks and summary-based quotes are not clickable; requires DSH 0.2.2-rc.5; DOM selectors are version-sensitive.
 
-Before submitting, if this channel is chosen, add this sentence to README:
+The README now contains this sentence:
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
