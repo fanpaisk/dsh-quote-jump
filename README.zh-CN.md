@@ -2,7 +2,7 @@
 
 点击输入框里的引用块，跳回这段文字来自的那条消息。
 
-状态：0.1.1。已在 DSH 0.2.2-rc.5 的 Web profile 上实测。
+状态：0.1.1，[已发布到 npm](https://www.npmjs.com/package/dsh-quote-jump)。已在 DSH 0.2.2-rc.5 的 Web profile 上实测。
 
 上游原生实现提案：[DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908)。
 
@@ -104,6 +104,8 @@ Web profile，本地开发时：
 测试会在该会话里选中文字、创建引用、把会话滚远、点击引用并确认原文可见且被引用的文字被精确高亮，最后删除这条引用。它需要支持 CSS Custom Highlight API 的浏览器（Edge 或 Chromium）。不要在未发送内容很重要的会话里运行它。默认通过 playwright-core 启动 Microsoft Edge；也可以用 PLAYWRIGHT_CHANNEL 指定其他已安装的浏览器通道。
 
 ## 市场收录
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 

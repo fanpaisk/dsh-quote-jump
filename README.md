@@ -2,7 +2,7 @@
 
 Click a quote block in the DSH composer to jump back to the message the text came from.
 
-Status: 0.1.1. Tested against DSH 0.2.2-rc.5.
+Status: 0.1.1, [published on npm](https://www.npmjs.com/package/dsh-quote-jump). Tested against DSH 0.2.2-rc.5.
 
 Upstream proposal for a native implementation: [DSH Discussions #15908](https://github.com/deepseek-ai/deepseek-harness/discussions/15908).
 
@@ -104,6 +104,8 @@ A browser smoke test needs a running DSH Web UI that already has a conversation 
 The test selects text in that conversation, creates a quote, scrolls the transcript away, clicks the quote, checks that the source becomes visible and the quoted text is precisely highlighted, then removes the quote. It needs a browser with the CSS Custom Highlight API (Edge or Chromium). Do not run it in a conversation whose unsent composer content you care about. By default it launches Microsoft Edge through playwright-core; set PLAYWRIGHT_CHANNEL to another installed channel if needed.
 
 ## Marketplace listing
+
+This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repository and display its plugin information.
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 

@@ -1,10 +1,10 @@
 name: publish
 
 on:
-  push:
-    tags:
-      - "v*"
   workflow_dispatch:
+
+# 0.1.1 was published manually after interactive 2FA. Keep this workflow manual-only
+# so pushing a release tag cannot attempt to publish the same version twice.
 
 permissions:
   contents: read
