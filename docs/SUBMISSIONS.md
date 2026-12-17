@@ -1,42 +1,25 @@
 # Marketplace submissions
 
-Status: not submitted yet. Primary target is https://dsh-plugin.org/ (community-run). README now contains its authorization statement; public GitHub repo and npm release are still pending. No public DSH-official plugin submission endpoint was found on 2026-12-17.
+Status: submitted on 2026-12-17 to dsh-plugin.org as issue #1171. Review/indexing is pending. dsh-plugin.org is community-run and not affiliated with DeepSeek. No official DSH plugin submission endpoint was found on 2026-12-17.
 
-## What DSH itself exposes
+## Submission
 
-The in-app Discover tab is driven by plugin indexes the user configures (@deepseek-ai/dsh-plugin-market and @deepseek-ai/dsh-plugin-market-index). The shipped Web profile had no default index, so adding an index source is a user action, not a submission to an official catalog. Publication to npm is still required for install commands that name a package.
+- Issue: https://github.com/dshplugin/dsh-plugin-hub/issues/1171
+- Repository: https://github.com/fanpaisk/dsh-quote-jump
+- npm: https://www.npmjs.com/package/dsh-quote-jump (0.1.1)
+- Requirements in place: public repository, topic dsh-plugin, root package.json with repository matching this owner/repo, exported apply(ctx), README install command, README listing authorization statement in English and Chinese, npm package.
+- Install verification: the bundled DSH 0.2.2-rc.5 CLI installed dsh-quote-jump@0.1.1 successfully in an isolated temporary DSH_HOME.
+- dsh-plugin.org also scans GitHub repositories tagged dsh-plugin automatically; the issue asks for review. Its plugin center requires an npm package, which is published.
+- Submission body fields: Repository, One-line value, Category (Sessions & Messages (session)), Install command, npm package, License, and all three self-check items checked. Additional notes cover compatibility, install verification, limitations, and the upstream Discussion link.
 
-## Community channels found
+## Other channels
 
-- https://dsh-plugin.org/ — community-run, explicitly not affiliated with DeepSeek. To be listed: public GitHub repo, topic dsh-plugin, root package.json, exported apply(ctx), install command in README, and a README authorization statement. An npm package is needed for its plugin center. Submission goes through its issue form.
-- https://github.com/dsh-market/dsh-market — community marketplace app; its README says the repo is not the catalog and asks not to PR plugin entries to it.
-- https://github.com/awesome-dsh-plugin/awesome-dsh-plugin — curated list that also provides an index source.
+- The in-app Discover tab reads plugin indexes configured by the user; no official default index was present. Adding a community index is a user action.
+- https://github.com/dsh-market/dsh-market is a community marketplace app; its README says the repo is not the catalog and asks not to PR plugin entries to it.
+- https://github.com/awesome-dsh-plugin/awesome-dsh-plugin is a curated list and index source; not submitted.
+- No official DSH plugin submission endpoint was found.
 
-The README authorization statement for dsh-plugin.org has been added to both README files. Nothing has been submitted yet; the public GitHub repository and npm release are still pending.
+## Notes
 
-## Copy for the dsh-plugin.org issue template
-
-Repository: https://github.com/fanpaisk/dsh-quote-jump
-
-One-line value: Click a quote in the DSH composer to jump back to its source message and highlight only the quoted text; precise for quotes made in the current page and falls back to text matching after reload.
-
-Capability category: 会话与消息 / 消息增强
-
-Install command (Web): dsh plugin --profile web add dsh-quote-jump
-Desktop install: use Plugins → Add plugin in the desktop app (the dsh CLI refuses to modify the desktop profile).
-
-Compatibility: DSH >= 0.2.2-rc.5 < 0.3.0, tested on Windows with the Web profile of the 0.2.2-rc.5 runtime; the desktop app uses the same client but was not separately verified. Latest DSH 0.3.0-rc.3 has the same quote DOM hooks and still lacks native quote-source metadata, but was not runtime-tested here.
-
-License: MIT
-
-Known limits: composer quotes only; source records are in-memory and reload uses text fallback; sent-message quote blocks and summary-based quotes are not clickable; requires DSH 0.2.2-rc.5; DOM selectors are version-sensitive.
-
-The README now contains this sentence:
-
-本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
-
-## Required credentials
-
-- GitHub login/session to create and push fanpaisk/dsh-quote-jump.
-- npm login or token to publish dsh-quote-jump.
-- If a specific community index is chosen, access to that index's repository or its submission process.
+- The site's English requirement page asks for a listing statement linked to https://dsh-plugin.org/; both README files now include both the English and Chinese statements.
+- A 0.0.0-stage version from npm staged publishing is present in npm versions metadata, but latest is 0.1.1.

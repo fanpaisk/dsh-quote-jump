@@ -2,6 +2,8 @@
 
 状态：已发布，2026-12-17：https://github.com/deepseek-ai/deepseek-harness/discussions/15908 。渠道说明：该仓库已关闭 Issues，且 CONTRIBUTING.md 说明目前不接受外部 Pull Request，所以这是一份功能建议帖，不是 issue 或 PR。
 
+补充回复（仓库和 npm 链接）：https://github.com/deepseek-ai/deepseek-harness/discussions/15908#discussioncomment-20480228
+
 发帖记录：
 - 分类：Ideas（或最接近的分类）
 - 标题：让输入框里的引用能跳回原文

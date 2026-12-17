@@ -1,49 +1,44 @@
 # Release checklist
 
-As of 2026-12-17. The public GitHub repo exists and main is pushed (commit 860521a). No npm package has been published. The upstream Discussion is posted as #15908. A (standalone release) and B (upstream proposal) are running in parallel.
+As of 2026-12-17. dsh-quote-jump 0.1.1 is live on GitHub and npm. The upstream Discussion is posted and the dsh-plugin.org submission issue is open. A (standalone release) and B (upstream proposal) were handled in parallel.
 
-## Current state
+## Artifacts
 
-- Source: G:/pugin-creat/dsh-quote-jump.
-- GitHub: https://github.com/fanpaisk/dsh-quote-jump (public, default branch main). Local origin uses SSH and main tracks origin/main; commit 860521a was pushed on 2026-12-17.
-- Upstream proposal is posted: https://github.com/deepseek-ai/deepseek-harness/discussions/15908.
-- A (standalone release) was approved by the user on 2026-12-17 and is running in parallel with B.
-- dsh-plugin.org listing authorization is in both READMEs; repository description/topics, the npm release, and the issue-form submission are still pending.
-- npm name dsh-quote-jump was free on the registry at check time.
-- Installed in the Web profile only, via a link. Desktop profile is untouched.
-- Verification: npm test passes (18 tests); browser E2E was run against DSH 0.2.2-rc.5 and asserts the exact highlighted text.
-- Latest DSH on npm is 0.3.0-rc.3, which requires Node ^24.22.3 or >=26.13.1. This machine has Node 24.14.0, so 0.3.x is not runtime-tested; see docs/DECISIONS.md D11.
-- Upstream proposal text: docs/UPSTREAM_DISCUSSION.md (posted as #15908).
-- Marketplace submission copy: docs/SUBMISSIONS.md.
-- Credential check (2026-12-17, after push): git push over SSH works. npm whoami returns 401; gh is not installed; no GITHUB_TOKEN/GH_TOKEN/NPM_TOKEN/NODE_AUTH_TOKEN env; no git credential.helper. GitHub API actions (repo description/topics, Discussion edits, marketplace issue) still need an authenticated GitHub API session.
+- GitHub repo: https://github.com/fanpaisk/dsh-quote-jump
+- npm: https://www.npmjs.com/package/dsh-quote-jump (0.1.1, latest tag)
+- GitHub release/tag: https://github.com/fanpaisk/dsh-quote-jump/releases/tag/v0.1.1
+- Upstream proposal: https://github.com/deepseek-ai/deepseek-harness/discussions/15908
+- Upstream comment with repo and npm links: https://github.com/deepseek-ai/deepseek-harness/discussions/15908#discussioncomment-20480228
+- dsh-plugin.org submission issue: https://github.com/dshplugin/dsh-plugin-hub/issues/1171
 
-## Decisions and current blockers
+## Verification
 
-1. Publish a standalone plugin (A) while the upstream proposal (B) is pending — decided by the user on 2026-12-17.
-2. Primary marketplace target: dsh-plugin.org (community-run). Its required README authorization sentence is present. Submission is pending the public repo metadata, an npm release and the issue form.
-3. The upstream Discussion is posted at https://github.com/deepseek-ai/deepseek-harness/discussions/15908. Monitor replies and add the public repo link.
-4. Remaining blockers: npm authentication is missing, and GitHub API authentication is missing. Git push itself works via SSH.
+- npm test: 18/18 tests pass on Node 24.14.0.
+- Browser E2E against DSH 0.2.2-rc.5 (Windows, Web profile): quote jump and precise highlight confirmed.
+- npm view dsh-quote-jump: 0.1.1 is published and latest points to 0.1.1.
+- Isolated npm install test using the bundled DSH 0.2.2-rc.5 CLI in a temporary DSH_HOME:
+    dsh plugin --profile test add dsh-quote-jump@0.1.1
+  This succeeded (added dsh-quote-jump 0.1.1) and did not modify the real ~/.dsh profiles.
+- GitHub repository description and topics are set (dsh-plugin, deepseek-harness, dsh); homepage points at the npm package.
+- GitHub Actions test workflow is configured. The run for 860521a passed; later commits are docs/workflow-only.
+- Git push works via SSH.
 
-## Steps that need the user's credentials
+## Release notes
 
-1. Log in to npm (for example, run npm login and complete the browser flow). After that the agent can run npm publish and push the v0.1.1 tag.
-2. For GitHub API operations, install GitHub CLI and run gh auth login (or do the remaining GitHub web steps manually). This unlocks the repository description/topics, edits or comments on Discussion #15908, and the dsh-plugin.org submission.
-   - Suggested description: Click a quote in the DSH composer to jump back to its source message and highlight only the quoted text.
-   - Suggested topics: dsh-plugin, deepseek-harness, dsh.
-3. Submit to dsh-plugin.org through its issue form (the README authorization sentence is already present). An npm package is required for its plugin center.
-4. Optionally add a public marketplace index (for example a community index) to DSH's Discover settings.
-5. Install through the desktop app's Plugins -> Add plugin dialog (the CLI refuses to manage the desktop profile), then restart the app. The public repo can be used with a github: spec.
-6. Once npm is published, update Discussion #15908 with the repository/demo/npm links.
+- 0.1.1 was published manually after npm interactive 2FA. A 0.0.0-stage placeholder from staged publishing remains in the versions list but latest is 0.1.1.
+- .github/workflows/publish.yml is manual-only (workflow_dispatch) so pushing the v0.1.1 tag cannot republish an already-published version.
+- Compatibility: engines.dsh >=0.2.2-rc.5 <0.3.0; Node >=20. Runtime-tested only with DSH 0.2.2-rc.5 on Windows Web. Desktop Plugins -> Add plugin was not separately verified. DSH 0.3.0-rc.3 has the same composer-quote DOM hooks but was not runtime-tested here because it requires a newer Node.
+- The local Web profile still links to the source checkout. Switching that profile to npm is optional and uses the same command as the README.
+- The README now carries the dsh-plugin.org listing authorization in English and Chinese; the topic and install command are in place. dsh-plugin.org auto-scans the dsh-plugin topic, and issue #1171 requests review.
 
-## Suggested release commands
+## Remaining optional work
 
-    npm test
-    npm pack --dry-run
-    npm publish --access public
-    git tag v0.1.1
-    git push origin v0.1.1
-
-Note: .github/workflows/publish.yml also publishes on tag pushes when an NPM_TOKEN secret is configured. Choose one publish path to avoid a second publish.
+- Wait for dsh-plugin.org review or auto-indexing; record the public listing URL when available.
+- Verify the desktop app's Plugins -> Add plugin path and restart the app.
+- Test compatibility with DSH 0.3.x once a Node version satisfying ^24.22.3 || >=26.13.1 is available.
+- Add screenshots or a demo asset to the README and listing (optional).
+- Submit to other community indexes (awesome-dsh-plugin, dsh-market) if desired. No official DSH plugin submission endpoint was found on 2026-12-17; dsh-plugin.org is community-run.
+- Configure NPM_TOKEN if future releases should use .github/workflows/publish.yml via manual workflow dispatch.
 
 ## Rollback of the local Web profile install
 
