@@ -1,0 +1,7 @@
+# dsh-quote-jump — bundle layer
+# One Loader entry activates the package. The browser half ships through the
+# package's dsh.client metadata and exports["./client"].
+- insert:
+    - id: quote-jump
+      name: "dsh-quote-jump"
+      config: {}
