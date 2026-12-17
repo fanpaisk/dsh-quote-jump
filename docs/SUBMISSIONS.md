@@ -18,7 +18,7 @@ No authorization statement has been added to README because the channel is not c
 
 Repository: https://github.com/fanpaisk/dsh-quote-jump
 
-One-line value: Click a quote in the DSH composer to jump back to its source message and briefly highlight it; precise for quotes made in the current page and falls back to text matching after reload.
+One-line value: Click a quote in the DSH composer to jump back to its source message and highlight only the quoted text; precise for quotes made in the current page and falls back to text matching after reload.
 
 Capability category: 会话与消息 / 消息增强
 

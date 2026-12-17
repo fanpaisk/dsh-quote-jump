@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeText, selectionContext, pickSource } from '../src/core.js';
+import { normalizeText, selectionContext, pickSource, pickOccurrence } from '../src/core.js';
 
 test('normalizeText collapses whitespace, normalizes line endings and trims', () => {
   assert.equal(normalizeText('  a\r\nb\t\tc  '), 'a b c');
@@ -50,4 +50,20 @@ test('pickSource scores a context match above a bare duplicate', () => {
 test('pickSource returns null for an empty quote or no match', () => {
   assert.equal(pickSource([{ key: 'a', text: 'hello' }], '   '), null);
   assert.equal(pickSource([{ key: 'a', text: 'hello' }], 'missing'), null);
+});
+
+test('pickOccurrence uses context to choose among repeated text in one message', () => {
+  const text = 'target first target second target third';
+  const hit = pickOccurrence(text, 'target', { before: 'second', after: 'third' });
+  assert.equal(hit.index, text.lastIndexOf('target'));
+  assert.equal(hit.contextScore, 2);
+});
+
+test('pickOccurrence falls back to the first occurrence and handles empty input', () => {
+  const text = 'a target b target c';
+  const hit = pickOccurrence(text, 'target');
+  assert.equal(hit.index, text.indexOf('target'));
+  assert.equal(hit.contextScore, 0);
+  assert.equal(pickOccurrence(text, '   '), null);
+  assert.equal(pickOccurrence(text, 'missing'), null);
 });

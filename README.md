@@ -2,7 +2,7 @@
 
 Click a quote block in the DSH composer to jump back to the message the text came from.
 
-Status: 0.1.0. Tested against DSH 0.2.2-rc.5. Not yet published to npm or any plugin index.
+Status: 0.1.1. Tested against DSH 0.2.2-rc.5. Not yet published to npm or any plugin index.
 
 ## What it does
 
@@ -11,7 +11,7 @@ DSH lets you select text inside a message and turn it into an atomic quote in th
 1. Select text inside one chat message.
 2. Click **Quote text** (the label is localized by DSH).
 3. Later, click the quote in the composer.
-4. The source message scrolls into view and gets a short outline highlight.
+4. The source message scrolls into view and only the quoted text is highlighted.
 
 If no source record exists (for example after a page reload restored the draft), the plugin falls back to normalized text plus surrounding context and a toast tells you that this was a text match.
 
@@ -47,6 +47,7 @@ Use the profile that actually serves your UI.
 
 - Only quotes in the composer are clickable. Quote blocks in already-sent messages and quotes created by plugins that supply a summary (label/title/body) instead of raw extracted text are not supported.
 - Source records are held in memory for the current page. After a reload, restored drafts use the text+context fallback; if the same text appears in several messages, the wrong occurrence may be chosen.
+- Precise highlighting uses the CSS Custom Highlight API. If the Web UI lacks that API, or the quoted text cannot be mapped back to the rendered DOM, the plugin falls back to outlining the whole source message and shows a toast.
 - The source message must be in the loaded transcript. A message inside unloaded history or a collapsed block that is not rendered cannot be scrolled to; the plugin shows a toast instead.
 - The integration targets DSH DOM markers from 0.2.2-rc.5 (listed in docs/ARCHITECTURE.md). A DSH UI change can break it until the selectors are updated.
 - Selecting across more than one text source is not a valid DSH quote and is ignored.
@@ -59,7 +60,7 @@ Latest DSH on npm as of 2026-12-17 is 0.3.0-rc.3. Its quote-related source still
 
 ## Privacy
 
-All work happens in the browser. The plugin reads the current selection and visible message text, keeps at most eight recent selection records for the current page, and drops them after 30 seconds. It writes no storage and makes no network requests. It only adds a temporary outline attribute to the target and a temporary toast.
+All work happens in the browser. The plugin reads the current selection and visible message text, keeps at most eight recent selection records for the current page, and drops them after 30 seconds. It writes no storage and makes no network requests. It only registers a temporary CSS custom highlight (or a temporary outline attribute when exact text cannot be mapped) and shows a temporary toast.
 
 ## Architecture and decisions
 
@@ -82,7 +83,7 @@ A browser smoke test needs a running DSH Web UI that already has a conversation 
 
     node test/e2e.mjs "<dsh web url>" "<conversation title text>"
 
-The test selects text in that conversation, creates a quote, scrolls the transcript away, clicks the quote, checks that the source becomes visible, then removes the quote. Do not run it in a conversation whose unsent composer content you care about. By default it launches Microsoft Edge through playwright-core; set PLAYWRIGHT_CHANNEL to another installed channel if needed.
+The test selects text in that conversation, creates a quote, scrolls the transcript away, clicks the quote, checks that the source becomes visible and the quoted text is precisely highlighted, then removes the quote. It needs a browser with the CSS Custom Highlight API (Edge or Chromium). Do not run it in a conversation whose unsent composer content you care about. By default it launches Microsoft Edge through playwright-core; set PLAYWRIGHT_CHANNEL to another installed channel if needed.
 
 ## License
 

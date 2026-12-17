@@ -9,7 +9,7 @@ As of 2026-12-17. No GitHub repository has been created, nothing has been pushed
 - GitHub account fanpaisk exists and owns fanpaisk/dsh-pushplus-notify. The name fanpaisk/dsh-quote-jump returned 404 at check time, so it appears free.
 - The package points at https://github.com/fanpaisk/dsh-quote-jump and author fanpaisk. Confirm both before publishing.
 - Installed in the Web profile only, via a link. Desktop profile is untouched.
-- Verification: npm test passes; browser E2E was run against DSH 0.2.2-rc.5.
+- Verification: npm test passes (18 tests); browser E2E was run against DSH 0.2.2-rc.5 and asserts the exact highlighted text.
 - Latest DSH on npm is 0.3.0-rc.3, which requires Node ^24.22.3 or >=26.13.1. This machine has Node 24.14.0, so 0.3.x is not runtime-tested; see docs/DECISIONS.md D11.
 - Prepared materials: docs/UPSTREAM_ISSUE.md (draft issue) and docs/SUBMISSIONS.md (marketplace copy/checklist).
 
@@ -32,7 +32,7 @@ As of 2026-12-17. No GitHub repository has been created, nothing has been pushed
 
     npm test
     npm pack --dry-run
-    git tag v0.1.0
+    git tag v0.1.1
     git push origin main --tags
     npm publish --access public
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 — 2026-12-17
+
+- Highlight only the quoted text with the CSS Custom Highlight API instead of outlining the whole source message.
+- Show a toast when precise highlighting is unavailable or the text cannot be mapped, and fall back to the message outline.
+- Support quoted text spanning multiple inline nodes; add tests for exact ranges, inline formatting, and fallback.
+- The browser E2E now verifies the highlighted range text.
+
 ## 0.1.0 — 2026-12-17
 
 - First working version.

@@ -12,6 +12,30 @@ function makeWindow(html) {
   return { dom, win, doc: win.document };
 }
 
+function addHighlightSupport(win) {
+  const registry = new Map();
+  const highlights = {
+    set: (name, highlight) => { registry.set(name, highlight); },
+    delete: (name) => { registry.delete(name); },
+    get: (name) => registry.get(name),
+    has: (name) => registry.has(name),
+  };
+  Object.defineProperty(win, 'CSS', { value: { highlights }, configurable: true });
+  win.Highlight = class Highlight {
+    constructor(...ranges) { this.ranges = ranges; }
+  };
+  return registry;
+}
+
+function selectRange(win, startNode, startOffset, endNode, endOffset) {
+  const range = win.document.createRange();
+  range.setStart(startNode, startOffset);
+  range.setEnd(endNode, endOffset);
+  const selection = win.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
 function selectPhrase(win, element, phrase) {
   const doc = win.document;
   const walker = doc.createTreeWalker(element, win.NodeFilter.SHOW_TEXT);
@@ -61,6 +85,76 @@ test('a freshly quoted selection jumps to its recorded message', async () => {
   assert.equal(second.getAttribute('data-quote-jump-flash'), '');
   assert.equal(second.__jumped, true);
   assert.equal(doc.querySelector('[data-chat-anchor-key="first"]').getAttribute('data-quote-jump-flash'), null);
+  dispose();
+});
+
+test('a precise quote highlights only the quoted range, not the whole message', async () => {
+  const { win, doc } = makeWindow(anchors);
+  const registry = addHighlightSupport(win);
+  const dispose = install(win);
+  const second = doc.querySelector('[data-chat-anchor-key="second"]');
+  assert.equal(selectPhrase(win, second, 'target'), true);
+  doc.dispatchEvent(new win.Event('pointerdown', { bubbles: true }));
+  const chip = addQuote(win, 'target');
+  await tick(40);
+  assert.ok(chip.getAttribute('data-quote-jump-id'));
+  click(win, chip.querySelector('[data-quote-preview-text]'));
+  const highlight = registry.get('dsh-quote-jump-source');
+  assert.ok(highlight, 'precise highlight should be registered');
+  assert.equal(highlight.ranges.length, 1);
+  assert.equal(highlight.ranges[0].toString(), 'target');
+  assert.equal(second.contains(highlight.ranges[0].startContainer), true);
+  assert.equal(second.getAttribute('data-quote-jump-flash'), null);
+  assert.equal(doc.querySelector('[data-chat-anchor-key="first"]').getAttribute('data-quote-jump-flash'), null);
+  dispose();
+  assert.equal(registry.has('dsh-quote-jump-source'), false);
+});
+
+test('a quote spanning inline elements is highlighted as one range', async () => {
+  const html = '<div data-chat-flow="">' +
+    '<div data-chat-anchor-key="inline"><p data-text-interaction-source="">alpha <strong>beta</strong> gamma</p></div>' +
+    '<div data-chat-anchor-key="other"><p data-text-interaction-source="">alpha beta gamma</p></div>' +
+    '</div>';
+  const { win, doc } = makeWindow(html);
+  const registry = addHighlightSupport(win);
+  const dispose = install(win);
+  const paragraph = doc.querySelector('[data-chat-anchor-key="inline"] p');
+  const walker = doc.createTreeWalker(paragraph, win.NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
+  selectRange(win, nodes[0], 0, nodes[2], nodes[2].nodeValue.length);
+  const quoteText = win.getSelection().toString();
+  assert.equal(quoteText, 'alpha beta gamma');
+  doc.dispatchEvent(new win.Event('pointerdown', { bubbles: true }));
+  const chip = addQuote(win, quoteText);
+  await tick(40);
+  assert.ok(chip.getAttribute('data-quote-jump-id'));
+  click(win, chip.querySelector('[data-quote-preview-text]'));
+  const highlight = registry.get('dsh-quote-jump-source');
+  assert.ok(highlight);
+  assert.equal(highlight.ranges.length, 1);
+  assert.equal(highlight.ranges[0].toString(), 'alpha beta gamma');
+  assert.equal(doc.querySelector('[data-chat-anchor-key="inline"]').contains(highlight.ranges[0].startContainer), true);
+  assert.equal(doc.querySelector('[data-chat-anchor-key="other"]').contains(highlight.ranges[0].startContainer), false);
+  assert.equal(doc.querySelector('[data-chat-anchor-key="inline"]').getAttribute('data-quote-jump-flash'), null);
+  dispose();
+});
+
+test('when the precise range cannot be found, the message outline is the fallback', async () => {
+  const html = '<div data-chat-anchor-key="m"><p>visible <button>target</button></p></div>';
+  const { win, doc } = makeWindow(html);
+  const registry = addHighlightSupport(win);
+  const dispose = install(win);
+  const button = doc.querySelector('button');
+  assert.equal(selectPhrase(win, button, 'target'), true);
+  doc.dispatchEvent(new win.Event('pointerdown', { bubbles: true }));
+  const chip = addQuote(win, 'target');
+  await tick(40);
+  click(win, chip.querySelector('[data-quote-preview-text]'));
+  assert.equal(registry.has('dsh-quote-jump-source'), false);
+  assert.equal(doc.querySelector('[data-chat-anchor-key="m"]').getAttribute('data-quote-jump-flash'), '');
+  assert.ok(doc.querySelector('.dsh-quote-jump-toast'));
   dispose();
 });
 

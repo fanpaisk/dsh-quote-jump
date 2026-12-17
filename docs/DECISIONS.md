@@ -58,3 +58,7 @@ The latest @deepseek-ai/dsh on npm is 0.3.0-rc.3; this machine runs 0.2.2-rc.5. 
 - Runtime verification on 0.3.0 was not possible here: the package requires Node ^24.22.3 or >=26.13.1 while this machine has Node 24.14.0.
 
 engines.dsh therefore stays >=0.2.2-rc.5 <0.3.0. Widen the range only after a runtime E2E pass.
+
+### D12 — Highlight only the quoted text (0.1.1)
+
+User testing showed that outlining the whole source message was too coarse: the box covered the whole message even though the quote was a small phrase. The primary mark is now a DOM Range registered with the CSS Custom Highlight API, so no React-owned DOM is mutated. The adapter maps visible text nodes, normalizes and scores with the same core rules, and verifies the range text before registering it. If the API is missing or the range cannot be mapped, the source message is outlined and a toast explains the fallback. Tests cover exact range isolation, inline formatting, and fallback; the browser E2E asserts the highlighted range text.

@@ -1,6 +1,6 @@
 {
   "name": "dsh-quote-jump",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Click a quote in the DSH composer to jump back to the message it came from.",
   "type": "module",
   "main": "lib/index.js",

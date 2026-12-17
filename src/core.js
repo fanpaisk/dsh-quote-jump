@@ -50,6 +50,35 @@ export function selectionContext(normalizedMessage, normalizedQuote, width = 32)
 }
 
 /**
+ * Pick the best occurrence of a quote inside one normalized message.
+ * Context before/after the occurrence raises its score, so repeated text can
+ * be disambiguated without changing the quote itself.
+ *
+ * @param {string} text
+ * @param {string} quoteText
+ * @param {{ before?: string, after?: string }} [context]
+ * @returns {{ index: number, contextScore: number } | null}
+ */
+export function pickOccurrence(text, quoteText, context = {}) {
+  const haystack = normalizeText(text);
+  const quote = normalizeText(quoteText);
+  if (!quote) return null;
+  const before = normalizeText(context.before || '').trim();
+  const after = normalizeText(context.after || '').trim();
+  let at = haystack.indexOf(quote);
+  if (at < 0) return null;
+  let best = { index: at, contextScore: 0 };
+  while (at >= 0) {
+    let contextScore = 0;
+    if (before && at > 0 && haystack.slice(0, at).trimEnd().endsWith(before)) contextScore += 1;
+    if (after && haystack.slice(at + quote.length).trimStart().startsWith(after)) contextScore += 1;
+    if (contextScore > best.contextScore) best = { index: at, contextScore };
+    at = haystack.indexOf(quote, at + 1);
+  }
+  return best;
+}
+
+/**
  * Pick the message that most likely contains the quoted text.
  *
  * Entries are `{ key, text }` in DOM order. A recorded source key wins when its
@@ -65,37 +94,14 @@ export function pickSource(entries, quoteText, options = {}) {
   const quote = normalizeText(quoteText);
   if (!quote) return null;
   const preferredKey = String(options.preferredKey || '');
-  const before = normalizeText(options.context?.before || '');
-  const after = normalizeText(options.context?.after || '');
   let best = null;
 
   for (const entry of entries) {
-    const text = normalizeText(entry.text);
-    let at = text.indexOf(quote);
-    if (at < 0) continue;
-
-    let bestAt = at;
-    let bestContext = 0;
-    const needleBefore = before.trim();
-    const needleAfter = after.trim();
-    while (at >= 0) {
-      let contextScore = 0;
-      if (needleBefore && at > 0) {
-        if (text.slice(0, at).trimEnd().endsWith(needleBefore)) contextScore += 1;
-      }
-      if (needleAfter) {
-        if (text.slice(at + quote.length).trimStart().startsWith(needleAfter)) contextScore += 1;
-      }
-      if (contextScore > bestContext) {
-        bestContext = contextScore;
-        bestAt = at;
-      }
-      at = text.indexOf(quote, at + 1);
-    }
-
+    const occurrence = pickOccurrence(entry.text, quote, options.context);
+    if (!occurrence) continue;
     const preferred = preferredKey !== '' && entry.key === preferredKey;
-    const score = 1 + (preferred ? 100 : 0) + bestContext * 4;
-    const candidate = { key: entry.key, index: bestAt, score, preferred };
+    const score = 1 + (preferred ? 100 : 0) + occurrence.contextScore * 4;
+    const candidate = { key: entry.key, index: occurrence.index, score, preferred };
     if (best === null || candidate.score > best.score) best = candidate;
   }
 

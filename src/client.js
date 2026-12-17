@@ -21,12 +21,30 @@ const ANCHOR_SELECTOR = '[data-chat-anchor-key]';
 const MAX_RECENT = 8;
 const SELECTION_TTL_MS = 30000;
 const SELECTION_SETTLE_MS = 60;
-const FLASH_MS = 2400;
+const SOURCE_SELECTOR = '[data-text-interaction-source]';
+const HIGHLIGHT_NAME = 'dsh-quote-jump-source';
+const MARK_MS = 2800;
 const TOAST_MS = 2600;
+const BLOCK_TAGS = new Set([
+  'ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'DD', 'DETAILS', 'DIV', 'DL', 'DT',
+  'FIELDSET', 'FIGCAPTION', 'FIGURE', 'FOOTER', 'FORM', 'H1', 'H2', 'H3', 'H4',
+  'H5', 'H6', 'HEADER', 'HR', 'LI', 'MAIN', 'NAV', 'OL', 'P', 'PRE', 'SECTION',
+  'SUMMARY', 'TABLE', 'TBODY', 'TD', 'TFOOT', 'TH', 'THEAD', 'TR', 'UL',
+]);
+const SKIP_SELECTOR = [
+  'button', 'input', 'textarea', 'select', 'option', 'script', 'style', 'noscript', 'template',
+  '[hidden]', '[aria-hidden="true"]:not(.katex-html)', '.katex-mathml',
+  '[data-text-interaction-exclude]', '.sr-only',
+].join(', ');
 
 const STYLE = `
 [data-composer-quote] [data-quote-preview] { cursor: pointer; }
 [data-composer-quote] [data-quote-preview]:hover { text-decoration: underline; text-underline-offset: 2px; }
+::highlight(dsh-quote-jump-source) {
+  background-color: rgba(91, 124, 250, 0.32);
+  background-color: color-mix(in srgb, var(--dsw-alias-state-business-primary, #5b7cfa) 30%, transparent);
+  color: inherit;
+}
 [data-quote-jump-flash] {
   outline: 2px solid var(--dsw-alias-state-business-primary, #5b7cfa);
   outline-offset: 2px;
@@ -77,9 +95,9 @@ export function install(win) {
   let nextId = 1;
   let settleTimer = 0;
   let scanTimer = 0;
-  let flashTimer = 0;
+  let markTimer = 0;
   let toastTimer = 0;
-  let flashed = null;
+  let activeJump = null;
   let toast = null;
   let observer = null;
   let disposed = false;
@@ -177,6 +195,161 @@ export function install(win) {
     return rows;
   };
 
+  const excludedTextHost = (element) => {
+    try { return element.matches(SKIP_SELECTOR); } catch { return false; }
+  };
+
+  /** Build raw visible text plus a character-to-DOM map for one message source. */
+  const projectText = (root) => {
+    const chars = [];
+    const map = [];
+    const appendSynthetic = (text) => {
+      for (let i = 0; i < text.length; i++) {
+        chars.push(text.charAt(i));
+        map.push(null);
+      }
+    };
+    const appendText = (node) => {
+      const value = node.nodeValue || '';
+      for (let i = 0; i < value.length; i++) {
+        chars.push(value.charAt(i));
+        map.push({ node, offset: i });
+      }
+    };
+    const visit = (node) => {
+      if (node.nodeType === 3) {
+        appendText(node);
+        return;
+      }
+      if (node.nodeType !== 1) return;
+      const element = node;
+      if (excludedTextHost(element)) return;
+      if (element.tagName === 'BR') {
+        appendSynthetic('\n');
+        return;
+      }
+      const block = BLOCK_TAGS.has(element.tagName);
+      if (block) appendSynthetic('\n');
+      for (const child of element.childNodes) visit(child);
+      if (block) appendSynthetic('\n');
+    };
+    visit(root);
+    return { raw: chars.join(''), map };
+  };
+
+  /** Normalize raw text while retaining a map back to the raw characters. */
+  const normalizeProjection = (raw) => {
+    let text = '';
+    const map = [];
+    let pendingSpaceAt = -1;
+    for (let i = 0; i < raw.length; i++) {
+      const ch = raw.charAt(i);
+      if (ch === '\u200b' || ch === '\u200c' || ch === '\u200d' || ch === '\ufeff') continue;
+      if (/\s/.test(ch)) {
+        if (pendingSpaceAt < 0) pendingSpaceAt = i;
+        continue;
+      }
+      if (pendingSpaceAt >= 0) {
+        if (text.length > 0) {
+          text += ' ';
+          map.push(pendingSpaceAt);
+        }
+        pendingSpaceAt = -1;
+      }
+      text += ch;
+      map.push(i);
+    }
+    return { text, map };
+  };
+
+  const rangeInElement = (root, quoteText, context) => {
+    const quote = Core.normalizeText(quoteText);
+    if (!quote) return null;
+    const projection = projectText(root);
+    const normalized = normalizeProjection(projection.raw);
+    const hit = Core.pickOccurrence(normalized.text, quote, context);
+    if (!hit) return null;
+    const startRaw = normalized.map[hit.index];
+    const endRaw = normalized.map[hit.index + quote.length - 1];
+    if (startRaw === undefined || endRaw === undefined) return null;
+    const start = projection.map[startRaw];
+    const end = projection.map[endRaw];
+    if (!start || !end) return null;
+    try {
+      const range = doc.createRange();
+      range.setStart(start.node, start.offset);
+      range.setEnd(end.node, end.offset + 1);
+      if (Core.normalizeText(range.toString()) !== quote) return null;
+      return { range, contextScore: hit.contextScore };
+    } catch {
+      return null;
+    }
+  };
+
+  const findQuoteRange = (element, quoteText, context) => {
+    const roots = [];
+    const add = (candidate) => {
+      if (candidate && !roots.includes(candidate)) roots.push(candidate);
+    };
+    if (typeof element.matches === 'function' && element.matches(SOURCE_SELECTOR)) add(element);
+    for (const candidate of element.querySelectorAll(SOURCE_SELECTOR)) add(candidate);
+    let best = null;
+    const consider = (root) => {
+      const found = rangeInElement(root, quoteText, context);
+      if (found && (best === null || found.contextScore > best.contextScore)) best = found;
+    };
+    for (const root of roots) consider(root);
+    if (best === null || best.contextScore === 0) consider(element);
+    return best ? best.range : null;
+  };
+
+  const supportsPreciseHighlight = () => {
+    try {
+      return !!(win.CSS && win.CSS.highlights && typeof win.Highlight === 'function');
+    } catch {
+      return false;
+    }
+  };
+
+  const clearPreciseHighlight = () => {
+    try {
+      if (win.CSS && win.CSS.highlights) win.CSS.highlights.delete(HIGHLIGHT_NAME);
+    } catch { /* best-effort */ }
+  };
+
+  const clearVisualMark = () => {
+    if (markTimer) { clearTimeout(markTimer); markTimer = 0; }
+    clearPreciseHighlight();
+    if (activeJump) activeJump.element.removeAttribute(ATTR_FLASH);
+  };
+
+  const paintMark = (jump) => {
+    clearPreciseHighlight();
+    jump.element.removeAttribute(ATTR_FLASH);
+    let precise = false;
+    if (supportsPreciseHighlight()) {
+      const range = findQuoteRange(jump.element, jump.quote, jump.context);
+      if (range) {
+        try {
+          win.CSS.highlights.set(HIGHLIGHT_NAME, new win.Highlight(range));
+          precise = true;
+        } catch {
+          precise = false;
+        }
+      }
+    }
+    if (!precise) jump.element.setAttribute(ATTR_FLASH, '');
+    return precise;
+  };
+
+  const armMarkTimer = () => {
+    if (markTimer) clearTimeout(markTimer);
+    markTimer = setTimeout(() => {
+      markTimer = 0;
+      clearVisualMark();
+    }, MARK_MS);
+  };
+
   const resolveSource = (quote, record) => {
     const anchors = collectAnchors();
     if (record && record.anchorKey) {
@@ -239,6 +412,10 @@ export function install(win) {
           element.scrollIntoView({ block: 'center', behavior: 'auto' });
         }
       } catch { /* best-effort */ }
+      if (activeJump && activeJump.element === element) {
+        paintMark(activeJump);
+        armMarkTimer();
+      }
     };
     for (const delay of [150, 400, 800, 1200, 1700, 2200, 2800, 3400, 4200]) {
       settleTimers.push(setTimeout(retry, delay));
@@ -246,12 +423,26 @@ export function install(win) {
     settleTimers.push(setTimeout(cancelSettle, 4500));
   };
 
-  const jumpTo = (element) => {
+  const jumpTo = (element, quote, record) => {
     let reduce = false;
     try {
       reduce = typeof win.matchMedia === 'function'
         && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
     } catch { reduce = false; }
+    clearVisualMark();
+    activeJump = {
+      element,
+      quote,
+      context: record ? { before: record.before, after: record.after } : undefined,
+    };
+    const canHighlight = supportsPreciseHighlight();
+    const precise = paintMark(activeJump);
+    if (!precise) {
+      showToast(canHighlight
+        ? t('已定位消息，但没能精确标出引用的原文。', 'Located the message, but could not pinpoint the quoted text.')
+        : t('当前浏览器不支持精确文本高亮，已改为整条消息描边。', 'This browser cannot highlight text precisely; outlining the source message instead.'));
+    }
+    armMarkTimer();
     // DSH treats only reader intents as permission to leave the tail. A
     // synthetic zero-delta wheel marks this programmatic navigation as a
     // reader move so the chat does not snap back to the latest message.
@@ -270,18 +461,7 @@ export function install(win) {
     } catch {
       try { element.scrollIntoView(); } catch { /* ignoring an unsupported scroll target is safe */ }
     }
-    if (flashed && flashed !== element) flashed.removeAttribute(ATTR_FLASH);
-    if (flashTimer) { clearTimeout(flashTimer); flashTimer = 0; }
-    flashed = element;
-    element.setAttribute(ATTR_FLASH, '');
     scheduleSettle(element);
-    flashTimer = setTimeout(() => {
-      flashTimer = 0;
-      if (flashed === element) {
-        element.removeAttribute(ATTR_FLASH);
-        flashed = null;
-      }
-    }, FLASH_MS);
   };
 
   const showToast = (message) => {
@@ -319,7 +499,7 @@ export function install(win) {
     if (!resolved.preferred) {
       showToast(t('已按文本匹配定位（精确来源未记录）。', 'Located the likely source by text (exact source was not recorded).'));
     }
-    jumpTo(resolved.element);
+    jumpTo(resolved.element, quote, record);
   };
 
   const onSelectionChange = () => {
@@ -359,10 +539,10 @@ export function install(win) {
     if (observer) { try { observer.disconnect(); } catch { /* already gone */ } }
     if (settleTimer) clearTimeout(settleTimer);
     if (scanTimer) clearTimeout(scanTimer);
-    if (flashTimer) clearTimeout(flashTimer);
     cancelSettle();
+    clearVisualMark();
+    activeJump = null;
     if (toastTimer) clearTimeout(toastTimer);
-    if (flashed) flashed.removeAttribute(ATTR_FLASH);
     if (toast) toast.remove();
     style.remove();
     if (win.__dshQuoteJumpDispose === dispose) delete win.__dshQuoteJumpDispose;

@@ -18,6 +18,11 @@ try {
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(3000);
   assert.equal(await page.evaluate(() => typeof window.__dshQuoteJumpDispose), 'function', 'plugin client half should be loaded');
+  assert.equal(
+    await page.evaluate(() => !!(window.CSS && window.CSS.highlights && typeof window.Highlight === 'function')),
+    true,
+    'the test browser needs CSS Custom Highlight support to verify the precise highlight',
+  );
 
   await page.getByText(sessionHint, { exact: false }).first().click();
   await page.waitForTimeout(3000);
@@ -53,8 +58,9 @@ try {
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
+    const quoteText = selection.toString();
     document.dispatchEvent(new Event('selectionchange', { bubbles: true }));
-    return { anchorKey, selectedLength: selection.toString().length };
+    return { anchorKey, quoteText, selectedLength: quoteText.length };
   });
   assert.ok(!chosen.error, chosen.error || 'selection failed');
   assert.ok(chosen.selectedLength > 0);
@@ -81,13 +87,30 @@ try {
   await page.waitForTimeout(500);
 
   await page.locator('[data-composer-quote]:not([data-e2e-old]) [data-quote-preview-text]').first().click();
-  await page.waitForFunction((key) => {
+  await page.waitForFunction(({ key, quote }) => {
     const target = [...document.querySelectorAll('[data-chat-anchor-key]')]
       .find((el) => el.getAttribute('data-chat-anchor-key') === key);
     if (!target) return false;
     const rect = target.getBoundingClientRect();
-    return target.hasAttribute('data-quote-jump-flash') && rect.bottom > 0 && rect.top < innerHeight;
-  }, chosen.anchorKey, { timeout: 9000 });
+    if (!(rect.bottom > 0 && rect.top < innerHeight)) return false;
+    const highlight = window.CSS && window.CSS.highlights
+      ? window.CSS.highlights.get('dsh-quote-jump-source')
+      : null;
+    if (!highlight) return false;
+    const normalize = (value) => String(value || '').replace(/\r\n?/g, '\n').replace(/\s+/g, ' ').trim();
+    let text = '';
+    for (const range of highlight) text += range.toString();
+    return normalize(text) === normalize(quote);
+  }, { key: chosen.anchorKey, quote: chosen.quoteText }, { timeout: 9000 });
+  assert.equal(
+    await page.evaluate((key) => {
+      const target = [...document.querySelectorAll('[data-chat-anchor-key]')]
+        .find((el) => el.getAttribute('data-chat-anchor-key') === key);
+      return target ? target.hasAttribute('data-quote-jump-flash') : null;
+    }, chosen.anchorKey),
+    false,
+    'precise highlight should not outline the whole message',
+  );
 
   const cleanup = await page.evaluate(() => {
     const chip = [...document.querySelectorAll('[data-composer-quote]')].find((el) => !el.hasAttribute('data-e2e-old'));
@@ -103,7 +126,7 @@ try {
     false,
     'the test quote should be removed again',
   );
-  console.log('E2E OK: quote created, source jumped to while visible, quote removed.');
+  console.log('E2E OK: quote created, precise source text highlighted, quote removed.');
 } finally {
   await browser.close();
 }
