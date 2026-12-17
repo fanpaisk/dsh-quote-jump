@@ -27,7 +27,7 @@ As of 2026-12-17. No GitHub repository has been created, nothing has been pushed
 4. Add the dsh-plugin GitHub topic and fill the repository description.
 5. If submitting to dsh-plugin.org, add the required authorization sentence to README, then submit through its issue form. An npm package is required for its plugin center.
 6. Optionally add a public marketplace index (for example a community index) to DSH's Discover settings.
-7. Install into the desktop profile and restart the desktop app.
+7. Install through the desktop app's Plugins → Add plugin dialog (the CLI refuses to manage the desktop profile), then restart the app.
 
 ## Suggested release commands
 

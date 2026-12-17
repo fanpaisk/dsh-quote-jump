@@ -48,6 +48,8 @@ dsh-plugin.org requires a statement in README authorizing that community site to
 
 The plugin is linked into ~/.dsh/profiles/web only, with config backups named *.bak-20261217-112836. The desktop profile was not modified, so the running desktop app is unaffected. A separate Web server with the 0.2.2-rc.5 runtime was used for verification.
 
+A later attempt to install the same package into the desktop profile with the bundled CLI was rejected: `error: profile "desktop" is managed exclusively by the Electron application`. The desktop profile files were compared with the pre-attempt backups and were unchanged. Desktop installation must go through the app's Plugins dialog; the optional local directory spec is supported by the underlying plugin manager.
+
 ### D11 — DSH 0.3.0-rc.3 review (2026-12-17)
 
 The latest @deepseek-ai/dsh on npm is 0.3.0-rc.3; this machine runs 0.2.2-rc.5. Source review of the 0.3.0 quote-related packages found:

@@ -25,23 +25,23 @@ DSH 可以在消息里划选文字，再点“引用文本”，把选中的内�
 
 ## 安装
 
-npm 发布后：
+Web profile，npm 发布后：
 
     dsh plugin --profile web add dsh-quote-jump
-    # 桌面端：
-    dsh plugin --profile desktop add dsh-quote-jump
 
-新增或删除包都需要重启对应 profile。桌面端请退出后重新打开。已经加载的客户端插件改代码可以热更新，但首次安装不行。
+桌面端：打开 **插件 → 添加插件**，发布后输入包名，安装并启用，然后退出并重新打开应用。桌面端 profile 由 Electron 应用独占管理，dsh CLI 会拒绝修改它。
 
-从源码安装：
+新增或删除包都需要重启对应 profile 或应用。已经加载的客户端插件改代码可以热更新，但首次安装不行。
+
+Web profile，从源码安装：
 
     dsh plugin --profile web add github:fanpaisk/dsh-quote-jump
 
-本地开发时：
+Web profile，本地开发时：
 
     dsh plugin --profile web add "link:/absolute/path/to/dsh-quote-jump"
 
-请使用真正提供你界面的那个 profile。
+桌面端也可以通过 **插件 → 添加插件** 输入本目录的绝对路径来安装本地版本（底层插件管理器接受绝对本地目录；如果弹窗不接受，就等发布后用包名安装）。
 
 ## 已知限制
 

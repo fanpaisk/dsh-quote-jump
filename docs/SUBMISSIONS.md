@@ -23,7 +23,7 @@ One-line value: Click a quote in the DSH composer to jump back to its source mes
 Capability category: 会话与消息 / 消息增强
 
 Install command (Web): dsh plugin --profile web add dsh-quote-jump
-Install command (desktop): dsh plugin --profile desktop add dsh-quote-jump
+Desktop install: use Plugins → Add plugin in the desktop app (the dsh CLI refuses to modify the desktop profile).
 
 Compatibility: DSH >= 0.2.2-rc.5 < 0.3.0, tested on Windows with the Web profile of the 0.2.2-rc.5 runtime; the desktop app uses the same client but was not separately verified. Latest DSH 0.3.0-rc.3 has the same quote DOM hooks and still lacks native quote-source metadata, but was not runtime-tested here.
 

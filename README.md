@@ -25,23 +25,23 @@ The model-visible quote and the send path do not change. The plugin has no runti
 
 ## Install
 
-From npm after publishing:
+Web profile, from npm after publishing:
 
     dsh plugin --profile web add dsh-quote-jump
-    # or, for the desktop app:
-    dsh plugin --profile desktop add dsh-quote-jump
 
-Adding or removing a package requires a restart of that profile. For the desktop app, quit and reopen the app. Editing an already loaded client plugin can use DSH's live reload, but the first install does not.
+Desktop app: open **Plugins → Add plugin**, enter the package name after it is published, install and enable it, then quit and reopen the app. The desktop profile is managed exclusively by the Electron application; the dsh CLI refuses to modify it.
 
-From source:
+Adding or removing a package requires a restart of the profile or app. Editing an already loaded client plugin can use DSH's live reload, but the first install does not.
+
+Web profile, from source:
 
     dsh plugin --profile web add github:fanpaisk/dsh-quote-jump
 
-Local checkout while developing:
+Web profile, local checkout while developing:
 
     dsh plugin --profile web add "link:/absolute/path/to/dsh-quote-jump"
 
-Use the profile that actually serves your UI.
+For the desktop app, the same local checkout can be added through **Plugins → Add plugin** by entering the absolute directory path (the underlying plugin manager accepts local absolute directories; if your dialog rejects it, use the published npm name instead).
 
 ## Known limitations
 
