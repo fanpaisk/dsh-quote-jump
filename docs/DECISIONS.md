@@ -47,3 +47,14 @@ dsh-plugin.org requires a statement in README authorizing that community site to
 ### D10 — Local test installation
 
 The plugin is linked into ~/.dsh/profiles/web only, with config backups named *.bak-20261217-112836. The desktop profile was not modified, so the running desktop app is unaffected. A separate Web server with the 0.2.2-rc.5 runtime was used for verification.
+
+### D11 — DSH 0.3.0-rc.3 review (2026-12-17)
+
+The latest @deepseek-ai/dsh on npm is 0.3.0-rc.3; this machine runs 0.2.2-rc.5. Source review of the 0.3.0 quote-related packages found:
+
+- The quote DOM markers (composer quote, preview, preview text, chat anchor, chat history, conversation scroll) still exist.
+- QuotePreview props remain text/summary/removal. DraftQuote and QuoteNode still store only text and summary; message-quotes still passes text only. No native quote-source field exists.
+- A new ConversationViewRequest / ConversationFocusMap path exists for revealing tool-call and request entities. A message or quote-source focus would be a natural extension point for the upstream proposal.
+- Runtime verification on 0.3.0 was not possible here: the package requires Node ^24.22.3 or >=26.13.1 while this machine has Node 24.14.0.
+
+engines.dsh therefore stays >=0.2.2-rc.5 <0.3.0. Widen the range only after a runtime E2E pass.

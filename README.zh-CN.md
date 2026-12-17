@@ -53,7 +53,9 @@ npm 发布后：
 
 ## 兼容性
 
-见 package.json 的 engines。因为集成依赖 DOM，支持范围故意收窄。如果你在别的 DSH 版本上测试，欢迎带上版本号提 issue。
+见 package.json 的 engines。因为集成依赖 DOM，支持范围故意收窄。
+
+截至 2026-12-17，npm 上最新 DSH 是 0.3.0-rc.3。它和引用相关的源码仍有同样的 DOM 标记，也仍没有原生的引用来源信息，但本次没有做运行时验证：这台机器只有 DSH 0.2.2-rc.5 和 Node 24.14.0，而 0.3.0 CLI 要求 Node ^24.22.3 或 >=26.13.1。验证前把 0.3.x 视作不支持。如果你在别的 DSH 版本上测试，欢迎带上版本号提 issue。
 
 ## 隐私
 
@@ -65,6 +67,8 @@ npm 发布后：
 - docs/UPSTREAM.md：官方原生实现应该怎么做。
 - docs/DECISIONS.md：设计决策与同类项目。
 - docs/RELEASE.md：发布清单与当前阻塞项。
+- docs/UPSTREAM_ISSUE.md：可直接填写的上游 issue 草稿。
+- docs/SUBMISSIONS.md：准备好的市场提交文案与要求。
 
 ## 开发
 

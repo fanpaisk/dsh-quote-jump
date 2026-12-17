@@ -53,7 +53,9 @@ Use the profile that actually serves your UI.
 
 ## Compatibility
 
-See package.json engines. The supported range is intentionally narrow while the integration is DOM-based. If you test another DSH version, open an issue with the version and the outcome.
+See package.json engines. The supported range is intentionally narrow while the integration is DOM-based.
+
+Latest DSH on npm as of 2026-12-17 is 0.3.0-rc.3. Its quote-related source still has the same DOM hooks and still lacks native quote-source metadata, but it was not runtime-tested here: this machine has DSH 0.2.2-rc.5 and Node 24.14.0, while the 0.3.0 CLI requires Node ^24.22.3 or >=26.13.1. Treat 0.3.x as unsupported until it is tested. If you test another DSH version, open an issue with the version and the outcome.
 
 ## Privacy
 
@@ -65,6 +67,8 @@ All work happens in the browser. The plugin reads the current selection and visi
 - docs/UPSTREAM.md: what a native DSH implementation should look like.
 - docs/DECISIONS.md: design decisions, including prior art.
 - docs/RELEASE.md: publishing checklist and current blockers.
+- docs/UPSTREAM_ISSUE.md: ready-to-file issue text for DSH.
+- docs/SUBMISSIONS.md: prepared marketplace copy and requirements.
 
 ## Development
 

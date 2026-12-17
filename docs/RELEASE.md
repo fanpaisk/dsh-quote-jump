@@ -10,11 +10,13 @@ As of 2026-12-17. No GitHub repository has been created, nothing has been pushed
 - The package points at https://github.com/fanpaisk/dsh-quote-jump and author fanpaisk. Confirm both before publishing.
 - Installed in the Web profile only, via a link. Desktop profile is untouched.
 - Verification: npm test passes; browser E2E was run against DSH 0.2.2-rc.5.
+- Latest DSH on npm is 0.3.0-rc.3, which requires Node ^24.22.3 or >=26.13.1. This machine has Node 24.14.0, so 0.3.x is not runtime-tested; see docs/DECISIONS.md D11.
+- Prepared materials: docs/UPSTREAM_ISSUE.md (draft issue) and docs/SUBMISSIONS.md (marketplace copy/checklist).
 
 ## Blocking decisions
 
 1. Whether to publish a standalone plugin given the prior art in docs/DECISIONS.md.
-2. Which index or marketplace to list in. The in-app Discover tab requires configured index URLs. dsh-plugin.org is community-run and requires a README authorization statement; that statement has deliberately not been added yet.
+2. Which index or marketplace to list in. The in-app Discover tab requires configured index URLs. dsh-plugin.org is community-run and requires a README authorization statement; that statement has deliberately not been added yet. Prepared copy is in docs/SUBMISSIONS.md.
 
 ## Steps that need the user's credentials
 
