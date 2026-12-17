@@ -84,7 +84,7 @@ All work happens in the browser. The plugin reads the current selection and visi
 - docs/UPSTREAM.md: what a native DSH implementation should look like.
 - docs/DECISIONS.md: design decisions, including prior art.
 - docs/RELEASE.md: publishing checklist and current blockers.
-- docs/UPSTREAM_ISSUE.md: ready-to-file issue text for DSH.
+- docs/UPSTREAM_DISCUSSION.md: prepared GitHub Discussions proposal for DSH.
 - docs/SUBMISSIONS.md: prepared marketplace copy and requirements.
 
 ## Development

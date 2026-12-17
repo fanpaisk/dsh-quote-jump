@@ -84,7 +84,7 @@ npm 发布后：
 - docs/UPSTREAM.md：官方原生实现应该怎么做。
 - docs/DECISIONS.md：设计决策与同类项目。
 - docs/RELEASE.md：发布清单与当前阻塞项。
-- docs/UPSTREAM_ISSUE.md：可直接填写的上游 issue 草稿。
+- docs/UPSTREAM_DISCUSSION.md：可直接粘贴的上游 GitHub Discussions 提案草稿。
 - docs/SUBMISSIONS.md：准备好的市场提交文案与要求。
 
 ## 开发

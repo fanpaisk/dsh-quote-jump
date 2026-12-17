@@ -1,8 +1,10 @@
-# Upstream issue draft
+# Upstream discussion draft
 
-Status: draft, not filed. Intended repository: https://github.com/deepseek-ai/deepseek-harness.
+Status: draft, not posted. Channel: GitHub Discussions in https://github.com/deepseek-ai/deepseek-harness. The repository has issues disabled and its CONTRIBUTING.md says external pull requests are not accepted at the moment, so this is a proposal post rather than an issue or PR.
 
-Suggested title: Make composer quotes jump back to their source message
+Suggested category: Ideas (or the closest available)
+Suggested title: Make composer quotes reveal their source message
+Posting link: https://github.com/deepseek-ai/deepseek-harness/discussions/new/choose
 
 ## Context
 
@@ -26,7 +28,7 @@ If the source is optional, old sessions and drafts continue to render as today. 
 
 ## Validation available today
 
-A client-only prototype, `dsh-quote-jump`, implements the UX on 0.2.2-rc.5 with unit tests and a browser E2E test. It records the selection anchor in memory and falls back to text matching after reload; it also waits for history paging before settling the scroll. The source is in src/core.js and src/client.js; repository link to be added once public.
+A client-only prototype, `dsh-quote-jump` (0.1.1), implements the UX on 0.2.2-rc.5 with 18 unit tests and a browser E2E test. It records the selection anchor in memory and falls back to text matching after reload; precise source text is highlighted with the CSS Custom Highlight API, and it waits for history paging before settling the scroll. The core is src/core.js and the DOM adapter is src/client.js; a repository link will be added if/when the prototype is made public.
 
 ## Prior art
 
@@ -35,6 +37,10 @@ A client-only prototype, `dsh-quote-jump`, implements the UX on 0.2.2-rc.5 with 
 - https://github.com/Sunday2Mo/dsh-file-quote
 
 Their existence suggests demand; a native source field and reveal path could also make their anchoring more reliable.
+
+## Contribution
+
+I understand from CONTRIBUTING.md that external pull requests are not accepted at the moment. I am posting this as a feature proposal; if the team wants to pursue it, the design above is ready to be adapted.
 
 ## Open questions
 

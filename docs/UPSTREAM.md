@@ -28,8 +28,12 @@ In DSH 0.2.2-rc.5, a quote is just Markdown blockquote text. The composer's Quot
 
 ## Coordination
 
-Two community plugins already provide click-to-jump-back and source highlighting (see docs/DECISIONS.md). An upstream issue or PR should reference them so the effort is not duplicated and their edge cases can inform the native design.
+Two community plugins already provide click-to-jump-back and source highlighting (see docs/DECISIONS.md). A GitHub Discussions proposal should reference them so the effort is not duplicated and their edge cases can inform the native design.
 
 ## Status of DSH 0.3.0-rc.3
 
-Reviewed 2026-12-17. The latest npm release (0.3.0-rc.3) still stores only quote text plus a display summary; QuotePreview still has no activation callback. The DOM markers this plugin uses are still present. Runtime validation on 0.3.x has not been done here (Node requirement mismatch; see docs/DECISIONS.md D11). A ready-to-file issue draft is in docs/UPSTREAM_ISSUE.md.
+Reviewed 2026-12-17. The latest npm release (0.3.0-rc.3) still stores only quote text plus a display summary; QuotePreview still has no activation callback. The DOM markers this plugin uses are still present. Runtime validation on 0.3.x has not been done here (Node requirement mismatch; see docs/DECISIONS.md D11). A ready-to-post discussion draft is in docs/UPSTREAM_DISCUSSION.md.
+
+## Contribution channel (2026-12-17)
+
+The official repository has GitHub issues disabled. CONTRIBUTING.md states that external pull requests are not accepted at the moment and that feedback and feature discussions go through GitHub Discussions. The upstream proposal is therefore a Discussion post, not an issue or a PR. Posting it requires a GitHub sign-in; no authenticated GitHub account is available in this environment.
