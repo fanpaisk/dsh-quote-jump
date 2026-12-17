@@ -6,6 +6,7 @@
 - Show a toast when precise highlighting is unavailable or the text cannot be mapped, and fall back to the message outline.
 - Support quoted text spanning multiple inline nodes; add tests for exact ranges, inline formatting, and fallback.
 - The browser E2E now verifies the highlighted range text.
+- Filter DOM mutation records so streaming updates outside composer quotes do not schedule scans; document the package footprint.
 
 ## 0.1.0 — 2026-12-17
 

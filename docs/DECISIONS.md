@@ -62,3 +62,7 @@ engines.dsh therefore stays >=0.2.2-rc.5 <0.3.0. Widen the range only after a ru
 ### D12 — Highlight only the quoted text (0.1.1)
 
 User testing showed that outlining the whole source message was too coarse: the box covered the whole message even though the quote was a small phrase. The primary mark is now a DOM Range registered with the CSS Custom Highlight API, so no React-owned DOM is mutated. The adapter maps visible text nodes, normalizes and scores with the same core rules, and verifies the range text before registering it. If the API is missing or the range cannot be mapped, the source message is outlined and a toast explains the fallback. Tests cover exact range isolation, inline formatting, and fallback; the browser E2E asserts the highlighted range text.
+
+### D13 — Footprint and background work (2026-12-17)
+
+The user asked why a small tool occupies about 36-42 MB in the local checkout and whether it consumes resources. Measured: node_modules is 42 MB (jsdom and playwright-core, test-only), .git is 396 KB, runtime dependencies are empty, the npm tarball at 0.1.1 is 14 files / 22.8 kB compressed / 63.5 kB unpacked, and lib/client.js is about 25 kB uncompressed. The MutationObserver now filters childList and characterData records so it only schedules a scan when a composer quote is added or changed; streaming updates outside quotes are ignored. There is no polling, worker, network, storage, telemetry or model call. Unit tests (18) and the browser E2E passed after the change.

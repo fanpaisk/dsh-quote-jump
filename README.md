@@ -58,6 +58,22 @@ See package.json engines. The supported range is intentionally narrow while the 
 
 Latest DSH on npm as of 2026-12-17 is 0.3.0-rc.3. Its quote-related source still has the same DOM hooks and still lacks native quote-source metadata, but it was not runtime-tested here: this machine has DSH 0.2.2-rc.5 and Node 24.14.0, while the 0.3.0 CLI requires Node ^24.22.3 or >=26.13.1. Treat 0.3.x as unsupported until it is tested. If you test another DSH version, open an issue with the version and the outcome.
 
+## Size and resource use
+
+At 0.1.1 the published package has 14 files: about 22.8 kB tarball and 63.5 kB unpacked. It has no runtime dependencies, and the browser code is one uncompressed JavaScript file of about 25 kB.
+
+The local checkout looks much larger (the test dependencies alone are about 42 MB) because jsdom and playwright-core are development-only and are not installed with the plugin. The git metadata is under 0.5 MB; node_modules is ignored.
+
+At runtime the plugin:
+
+- listens to selectionchange, pointerdown and click on the document;
+- observes DOM mutations, but only schedules a scan when a composer quote is added or changed; ordinary streaming updates elsewhere do not scan the DOM;
+- reads the selected or visible text only while quoting or on a click;
+- keeps at most eight recent selection records in memory;
+- runs scroll and highlight timers only around a jump, cancelling them on user input or dispose.
+
+There is no polling, worker, network request, storage, telemetry, model call, or runtime build step.
+
 ## Privacy
 
 All work happens in the browser. The plugin reads the current selection and visible message text, keeps at most eight recent selection records for the current page, and drops them after 30 seconds. It writes no storage and makes no network requests. It only registers a temporary CSS custom highlight (or a temporary outline attribute when exact text cannot be mapped) and shows a temporary toast.
