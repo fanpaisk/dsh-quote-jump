@@ -84,3 +84,19 @@ The user completed npm interactive 2FA and GitHub CLI login. dsh-quote-jump@0.1.
 ### D17 — Superseded open decisions at handoff (2026-12-17)
 
 D7 (whether to publish independently), D8 (which marketplace to use), and D9 (not adding a marketplace authorization statement) were written before the user's decisions and are now superseded by D15 and D16. Treat them as historical; the current resolution is: independent 0.1.1 release, primary marketplace dsh-plugin.org, README authorization statements added, submission issue #1171. Older entries D1–D14 use a compact format; where a rejected alternative is not recorded, do not invent one. Keep the append-only history rather than rewriting it. Current status and next steps are in docs/STATUS.md.
+
+### D18 — Desktop verified, 0.3.x deferred, spin off a learning plugin project (2026-12-17)
+
+The user reported that desktop installation and quote-jump testing work without problems (no further details recorded). The user decided not to deal with DSH 0.3.x for now: engines.dsh stays `>=0.2.2-rc.5 <0.3.0` and no Node upgrade is planned in this repository.
+
+The user stated that dsh-quote-jump was only a small usable milestone; the real goal is a broader DSH learning/review plugin: take notes at any time, add tags and bookmarks, freely build knowledge frameworks, get an overview of those frameworks, and other practical study features. The user wants dsh-quote-jump kept as-is and a new project space/repository started for the learning plugin. The new repository name, directory, MVP scope, data storage, and platform targets are not decided yet and are being collected with the requirement-coach approach; dsh-quote-jump is frozen and serves only as a reference (especially its jump-to-source and exact-highlight behavior).
+
+### D19 — Community marketplace status and awesome-dsh-plugin submission (2026-12-18)
+
+The user noticed that dsh-plugin.org is community-run rather than official, and asked what the official and largest DSH plugin markets are. Findings verified against repositories and READMEs on 2026-12-18:
+
+- DSH has **no official plugin market/index or official submission endpoint**. The official optional `@deepseek-ai/dsh-experimental-plugin-market-bundle` only mounts a Discover tab for user-configured indexes, is disabled by default, and its README says "There is no official index". The official feature route remains Discussion #15908.
+- Community channels: `dshplugin/dsh-plugin-hub` (dsh-plugin.org) ~610 stars; `dsh-market/dsh-market` (the market app, dshmarket.com) ~15,000 stars but its README explicitly says it is not the catalog and entries come from `awesome-dsh-plugin/awesome-dsh-plugin` (~26,816 stars, curated list/index source). Submitting to dsh-market directly would be the wrong repository.
+- dsh-plugin.org issue #1171 was closed as `COMPLETED` on 2026-12-18T06:20:16Z; maintainer comment accepted it for the next scheduled scan (listing URL not yet visible at handoff). This is a community listing, not official endorsement.
+- User asked to submit to the largest community market. Opened PR #24247 to awesome-dsh-plugin on 2026-12-18: one file `data/plugins/fanpaisk__dsh-quote-jump.yml`, category `session`, bilingual description; fork `fanpaisk/awesome-dsh-plugin`, branch `add-dsh-quote-jump`. PR was OPEN/MERGEABLE with CI pending at handoff. Merged entries feed awesome-dsh-plugin and are picked up by dsh-market/dshmarket.com. Rejected alternatives: treating dsh-plugin.org acceptance as official; opening a PR against dsh-market (its README says not the catalog); waiting for an official market (none exists).
+- The learning plugin fork was created at `G:\pugin-creat\dsh-study-frame` with its own docs/handoff; this repository is frozen for code and updated only for marketplace/docs work or explicit user requests.
